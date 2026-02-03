@@ -1,0 +1,27 @@
+<div class="services-container">
+  <h1 class="title">Contact Us</h1>
+
+  <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+    <div class="post-card">
+      <label for="name">Name:</label>
+      <input type="text" id="name" [(ngModel)]="name" name="name" required class="search-input">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" [(ngModel)]="email" name="email" required class="search-input">
+
+      <label for="message">Message:</label>
+      <textarea id="message" [(ngModel)]="message" name="message" required class="search-input"></textarea>
+
+      <button type="submit" class="read-more-btn" [disabled]="!contactForm.form.valid">Send Message</button>
+    </div>
+  </form>
+
+  <div class="posts-container" *ngIf="submitted">
+    <div class="post-card">
+      <h3 class="post-title">Message Sent</h3>
+      <p class="post-body"><strong>Name:</strong> {{ name }}</p>
+      <p class="post-body"><strong>Email:</strong> {{ email }}</p>
+      <p class="post-body"><strong>Message:</strong> {{ message }}</p>
+    </div>
+  </div>
+</div>

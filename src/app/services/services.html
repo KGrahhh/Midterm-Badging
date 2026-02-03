@@ -1,0 +1,24 @@
+<div class="services-container">
+  <h1 class="title">Service Tickets</h1>
+
+  <!-- Search input field -->
+  <div class="search-container">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Search by title or body"
+      class="search-input" />
+  </div>
+
+  <!-- Display filtered posts -->
+  <div class="posts-container">
+    <div *ngFor="let post of posts$ | async" class="post-card">
+      <h3 class="post-title">{{ post.title | titlecase }}</h3>
+      <p class="post-body">{{ post.body | slice:0:100 }}...</p>
+      <div class="post-footer">
+        <button class="read-more-btn">Read More</button>
+      </div>
+    </div>
+  </div>
+</div>
